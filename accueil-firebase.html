@@ -1,0 +1,885 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mama G Piment</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #FFF9F0;
+  color: #49352F;
+  min-height: 100vh;
+}
+
+header {
+  height: 65px;
+  background: #701F3A;
+  color: #F5EBD8;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  gap: 18px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.menu-button {
+  background: none;
+  border: none;
+  color: #F5EBD8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 8px;
+}
+
+.menu-button svg {
+  width: 27px;
+  height: 27px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+main {
+  padding: 22px 16px 100px;
+}
+
+.welcome {
+  text-align: center;
+  margin: 12px 0 25px;
+}
+
+.welcome h1 {
+  color: #701F3A;
+  font-size: 25px;
+}
+
+.welcome p {
+  margin-top: 9px;
+  font-size: 14px;
+}
+
+.section-title {
+  color: #701F3A;
+  font-size: 20px;
+  margin: 25px 0 14px;
+}
+
+.slideshow {
+  position: relative;
+  width: 100%;
+  height: 205px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #F1E4D4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.empty-slide {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  color: #701F3A;
+}
+
+.empty-slide svg {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 12px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.empty-slide strong {
+  font-size: 16px;
+}
+
+.empty-slide span {
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #D8C7B8;
+}
+
+.dot.active {
+  background: #701F3A;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.empty-products {
+  background: white;
+  border: 1px dashed #D8C7B8;
+  border-radius: 12px;
+  padding: 25px 15px;
+  text-align: center;
+  color: #806D65;
+  font-size: 14px;
+  line-height: 1.6;
+  grid-column: 1 / -1;
+}
+
+/* MENU LATERAL */
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 10;
+}
+
+.overlay.open {
+  display: block;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: -290px;
+  width: 280px;
+  max-width: 85%;
+  height: 100%;
+  background: #FFF9F0;
+  z-index: 11;
+  transition: left 0.25s ease;
+  padding: 25px 18px;
+  overflow-y: auto;
+}
+
+.drawer.open {
+  left: 0;
+}
+
+.drawer-header {
+  color: #701F3A;
+  font-size: 21px;
+  font-weight: bold;
+  padding: 10px 5px 25px;
+  border-bottom: 1px solid #E5D6C8;
+  margin-bottom: 12px;
+}
+
+.menu-item {
+  width: 100%;
+  padding: 16px 10px;
+  border: none;
+  border-bottom: 1px solid #EDE2D7;
+  background: transparent;
+  color: #49352F;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* NAVIGATION DU BAS */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  background: #FFFFFF;
+  border-top: 1px solid #E8DDD3;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 6;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.nav-item {
+  flex: 1;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: #806D65;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.nav-item svg {
+  width: 23px;
+  height: 23px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-item.active {
+  color: #701F3A;
+  font-weight: bold;
+}
+
+/* PAGES INSCRIPTION ET CONNEXION */
+
+.auth-container {
+  max-width: 430px;
+  margin: 10px auto 30px;
+  background: #FFFFFF;
+  padding: 23px 19px;
+  border-radius: 15px;
+  border: 1px solid #EDE2D7;
+}
+
+.auth-brand {
+  text-align: center;
+  color: #701F3A;
+  font-size: 23px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.auth-title {
+  text-align: center;
+  color: #701F3A;
+  font-size: 22px;
+  margin-bottom: 9px;
+}
+
+.auth-description {
+  text-align: center;
+  color: #806D65;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 22px;
+}
+
+.auth-field {
+  margin-bottom: 15px;
+}
+
+.auth-field label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.auth-field input {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #D8C7B8;
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #FFFCF8;
+  color: #49352F;
+  font-size: 15px;
+  outline: none;
+}
+
+.auth-field input:focus {
+  border-color: #701F3A;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 52px;
+}
+
+.eye-button {
+  position: absolute;
+  right: 5px;
+  top: 4px;
+  height: 38px;
+  width: 42px;
+  border: none;
+  background: transparent;
+  color: #701F3A;
+  cursor: pointer;
+  font-size: 19px;
+}
+
+.auth-button {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 9px;
+  background: #701F3A;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 7px;
+}
+
+.auth-link {
+  display: block;
+  text-align: center;
+  border: none;
+  background: transparent;
+  color: #701F3A;
+  font-size: 14px;
+  cursor: pointer;
+  margin: 18px auto 0;
+  text-decoration: underline;
+}
+
+.auth-message {
+  display: none;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #F5EBD8;
+  color: #49352F;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.auth-message.show {
+  display: block;
+}
+
+.remember-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 5px 0 15px;
+  font-size: 14px;
+}
+
+.remember-row input {
+  width: 17px;
+  height: 17px;
+  accent-color: #701F3A;
+}
+
+.back-home {
+  display: block;
+  margin: 20px auto 0;
+  border: none;
+  background: transparent;
+  color: #806D65;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <button class="menu-button" id="openMenu" type="button" aria-label="Ouvrir le menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.7" stroke-linecap="round">
+      <path d="M3 6h18M3 12h18M3 18h18"/>
+    </svg>
+  </button>
+  <div class="logo">Mama G Piment</div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">Mama G Piment</div>
+  <button class="menu-item" type="button" data-page="Accueil">Accueil</button>
+  <button class="menu-item" type="button" data-page="Mes récompenses">Mes récompenses</button>
+  <button class="menu-item" type="button" data-page="Commentaires et avis">Commentaires et avis</button>
+  <button class="menu-item" type="button" data-page="Mon compte">Mon compte</button>
+  <button class="menu-item" type="button" data-page="Contact et assistance">Contact et assistance</button>
+</aside>
+
+<main id="mainContent">
+
+  <section class="welcome">
+    <h1>Bienvenue chez Mama G</h1>
+    <p>Découvrez nos délicieux piments préparés avec amour.</p>
+  </section>
+
+  <section id="homeSections">
+
+    <h2 class="section-title">Découvrez Mama G</h2>
+
+    <div class="slideshow">
+      <div class="slide active">
+        <div class="empty-slide">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="m21 15-5-5L5 21"/>
+          </svg>
+          <strong>Votre diaporama Mama G</strong>
+          <span>Les photos seront ajoutées depuis l'administration.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dots">
+      <span class="dot active"></span>
+    </div>
+
+    <h2 class="section-title">Nos nouveautés</h2>
+
+    <div class="products">
+      <div class="empty-products">
+        Vos nouveaux produits apparaîtront ici avec leurs photos,
+        leurs noms et leurs prix.
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<nav class="bottom-nav">
+
+  <button class="nav-item active" type="button" data-page="Accueil">
+    <svg viewBox="0 0 24 24">
+      <path d="m3 10 9-7 9 7"/>
+      <path d="M5 9v12h14V9"/>
+      <path d="M9 21v-7h6v7"/>
+    </svg>
+    <span>Accueil</span>
+  </button>
+
+  <button class="nav-item" type="button" data-page="Mon panier">
+    <svg viewBox="0 0 24 24">
+      <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6"/>
+      <circle cx="10" cy="21" r="1"/>
+      <circle cx="18" cy="21" r="1"/>
+    </svg>
+    <span>Mon panier</span>
+  </button>
+
+  <button class="nav-item" type="button" data-page="Mes commandes">
+    <svg viewBox="0 0 24 24">
+      <path d="M4 4h16v17H4z"/>
+      <path d="M8 4V2h8v2M8 10h8M8 14h8M8 18h5"/>
+    </svg>
+    <span>Mes commandes</span>
+  </button>
+
+  <button class="nav-item" type="button" data-page="Notifications">
+    <svg viewBox="0 0 24 24">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+      <path d="M10 21h4"/>
+    </svg>
+    <span>Notifications</span>
+  </button>
+
+</nav>
+
+<script>
+const openMenu = document.getElementById("openMenu");
+const drawer = document.getElementById("drawer");
+const overlay = document.getElementById("overlay");
+const mainContent = document.getElementById("mainContent");
+const homeSections = document.getElementById("homeSections");
+
+let currentPage = "Accueil";
+
+function showMenu() {
+  drawer.classList.add("open");
+  overlay.classList.add("open");
+}
+
+function hideMenu() {
+  drawer.classList.remove("open");
+  overlay.classList.remove("open");
+}
+
+openMenu.addEventListener("click", showMenu);
+overlay.addEventListener("click", hideMenu);
+
+function setActiveNav(page) {
+  document.querySelectorAll(".nav-item").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === page);
+  });
+}
+
+function showHome() {
+  currentPage = "Accueil";
+  mainContent.innerHTML = `
+    <section class="welcome">
+      <h1>Bienvenue chez Mama G</h1>
+      <p>Découvrez nos délicieux piments préparés avec amour.</p>
+    </section>
+  `;
+  mainContent.appendChild(homeSections);
+  setActiveNav("Accueil");
+  hideMenu();
+}
+
+function showAuth(type) {
+  currentPage = type;
+  hideMenu();
+
+  const isRegister = type === "register";
+
+  mainContent.innerHTML = `
+    <div class="auth-container">
+      <div class="auth-brand">Mama G Piment</div>
+
+      <h1 class="auth-title">
+        ${isRegister ? "Créer mon compte" : "Se connecter"}
+      </h1>
+
+      <p class="auth-description">
+        ${
+          isRegister
+          ? "Bienvenue ! Inscrivez-vous pour profiter de nos services."
+          : "Heureux de vous retrouver chez Mama G."
+        }
+      </p>
+
+      <form id="authForm">
+
+        ${
+          isRegister ? `
+          <div class="auth-field">
+            <label for="fullName">Nom complet</label>
+            <input id="fullName" type="text"
+              placeholder="Votre nom et prénom" required>
+          </div>
+
+          <div class="auth-field">
+            <label for="phone">Numéro de téléphone</label>
+            <input id="phone" type="tel"
+              placeholder="Ex. : 034 12 345 67"
+              autocomplete="tel" required>
+          </div>
+          ` : ""
+        }
+
+        <div class="auth-field">
+          <label for="email">Adresse e-mail</label>
+          <input id="email" type="email"
+            placeholder="Votre adresse e-mail"
+            autocomplete="email" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="password">Mot de passe</label>
+          <div class="password-wrap">
+            <input id="password" type="password"
+              placeholder="Votre mot de passe"
+              autocomplete="${isRegister ? "new-password" : "current-password"}"
+              required minlength="8">
+            <button class="eye-button" type="button"
+              data-eye="password" aria-label="Afficher le mot de passe">◉</button>
+          </div>
+        </div>
+
+        ${
+          isRegister ? `
+          <div class="auth-field">
+            <label for="confirmPassword">Confirmer le mot de passe</label>
+            <div class="password-wrap">
+              <input id="confirmPassword" type="password"
+                placeholder="Confirmez votre mot de passe"
+                autocomplete="new-password" required minlength="8">
+              <button class="eye-button" type="button"
+                data-eye="confirmPassword"
+                aria-label="Afficher la confirmation">◉</button>
+            </div>
+          </div>
+          ` : `
+          <label class="remember-row">
+            <input type="checkbox" id="rememberMe">
+            <span>Se souvenir de moi</span>
+          </label>
+          `
+        }
+
+        <button class="auth-button" type="submit">
+          ${isRegister ? "Créer mon compte" : "Se connecter"}
+        </button>
+      </form>
+
+      <div class="auth-message" id="authMessage"></div>
+
+      ${
+        isRegister
+        ? `<button class="auth-link" type="button" id="goLogin">
+             Déjà un compte ? Se connecter
+           </button>`
+        : `
+         button < class="auth-link" type="button" id="forgotPassword">
+            Mot de passe oublié ?
+          </button>
+          <button class="auth-link" type="button" id="goRegister">
+            Pas encore de compte ? S'inscrire
+          </button>
+        `
+      }
+
+      <button class="back-home" type="button" id="backHome">
+        ← Retour à l'accueil
+      </button>
+    </div>
+  `;
+
+  document.getElementById("backHome").addEventListener("click", showHome);
+
+  const goLogin = document.getElementById("goLogin");
+  if (goLogin) {
+    goLogin.addEventListener("click", () => showAuth("login"));
+  }
+
+  const goRegister = document.getElementById("goRegister");
+  if (goRegister) {
+    goRegister.addEventListener("click", () => showAuth("register"));
+  }
+
+  document.querySelectorAll("[data-eye]").forEach(button => {
+    button.addEventListener("click", () => {
+      const field = document.getElementById(button.dataset.eye);
+      field.type = field.type === "password" ? "text" : "password";
+      button.textContent = field.type === "password" ? "◉" : "⊙";
+    });
+  });
+
+  
+document.getElementById("authForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const message = document.getElementById("authMessage");
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  message.textContent = "Veuillez patienter...";
+  message.classList.add("show");
+
+  try {
+    if (isRegister) {
+      const name = document.getElementById("fullName").value.trim();
+      const confirmation = document.getElementById("confirmPassword").value;
+      const phone = document.getElementById("phone").value.trim();
+
+      if (phone.length < 8) {
+        throw new Error("Vérifiez votre numéro de téléphone.");
+      }
+
+      if (password !== confirmation) {
+        throw new Error("Les deux mots de passe ne correspondent pas.");
+      }
+
+      if (password.length < 6) {
+        throw new Error("Le mot de passe doit contenir au moins 6 caractères.");
+      }
+
+      await window.firebaseCreateAccount(name, email, password, phone);
+
+      message.textContent = "Votre compte Mama G Piment a été créé avec succès !";
+    } else {
+      await window.firebaseSignIn(email, password);
+
+      message.textContent = "Connexion réussie ! Bienvenue chez Mama G Piment.";
+    }
+  } catch (error) {
+    const errors = {
+      "auth/email-already-in-use": "Cette adresse e-mail possède déjà un compte.",
+      "auth/invalid-email": "L'adresse e-mail est invalide.",
+      "auth/weak-password": "Le mot de passe est trop faible.",
+      "auth/invalid-credential": "Adresse e-mail ou mot de passe incorrect.",
+      "auth/network-request-failed": "Problème de connexion Internet."
+    };
+
+    message.textContent =
+      errors[error.code] || error.message || "Une erreur est survenue.";
+  }
+});
+
+const forgotPassword = document.getElementById("forgotPassword");
+
+if (forgotPassword) {
+  forgotPassword.addEventListener("click", async () => {
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("authMessage");
+
+    if (!email) {
+      message.textContent = "Saisissez votre adresse e-mail d'abord.";
+      message.classList.add("show");
+      return;
+    }
+
+    try {
+      await window.firebaseResetPassword(email);
+      message.textContent = "Un e-mail de réinitialisation vient de vous être envoyé.";
+    } catch (error) {
+      message.textContent = "Impossible d'envoyer l'e-mail : " + error.message;
+    }
+
+    message.classList.add("show");
+  });
+}
+
+    forgotPassword.addEventListener("click", () => {
+      const message = document.getElementById("authMessage");
+      message.textContent =
+        "La récupération du mot de passe sera disponible lorsque le service sécurisé des comptes sera connecté.";
+      message.classList.add("show");
+    });
+  }
+
+  setActiveNav("");
+}
+
+function changePage(page) {
+  hideMenu();
+
+  if (page === "Accueil") {
+    showHome();
+    return;
+  }
+
+  if (page === "Mon compte") {
+    showAuth("login");
+    return;
+  }
+
+  if (
+    page === "Mon panier" ||
+    page === "Mes commandes" ||
+    page === "Notifications" ||
+    page === "Mes récompenses" ||
+    page === "Commentaires et avis" ||
+    page === "Contact et assistance"
+  ) {
+    showAuth("login");
+    return;
+  }
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => {
+    changePage(button.dataset.page);
+  });
+});
+</script>
+
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  updateProfile,
+  sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDcwBW77jzKo3Xg0nI5_eWUvh2D8dmPSTA",
+  authDomain: "mama-g-piment.firebaseapp.com",
+  projectId: "mama-g-piment",
+  storageBucket: "mama-g-piment.firebasestorage.app",
+  messagingSenderId: "432391624585",
+  appId: "1:432391624585:web:75de92df29b337d80db358"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.firebaseAuth = auth;
+window.firebaseDb = db;
+
+window.firebaseCreateAccount = async (name, email, password, phone) => {
+  const result = await createUserWithEmailAndPassword(auth, email, password);
+
+  await updateProfile(result.user, {
+    displayName: name
+  });
+
+  await setDoc(doc(db, "utilisateurs", result.user.uid), {
+    nomComplet: name,
+    telephone: phone,
+    email: email,
+    role: "client",
+    createdAt: serverTimestamp()
+  });
+
+  return result.user;
+};
+
+window.firebaseSignIn = (email, password) => {
+  return signInWithEmailAndPassword(auth, email, password);
+};
+
+window.firebaseResetPassword = (email) => {
+  return sendPasswordResetEmail(auth, email);
+};
+
+console.log("Firebase est initialisé !");
+</script>
+
+</script>
+</body>
+</html>
